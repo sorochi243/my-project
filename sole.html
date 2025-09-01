@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SoleStyle Shoes - AI Powered</title>
+<style>
+    :root {
+        --bg-color: #f8f9fa;
+        --text-color: #222;
+        --card-bg: #fff;
+        --accent: #ff6f61;
+    }
+    body.dark {
+        --bg-color: #121212;
+        --text-color: #f0f0f0;
+        --card-bg: #1f1f1f;
+        --accent: #ff9f43;
+    }
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: var(--bg-color);
+        color: var(--text-color);
+        transition: 0.3s ease;
+    }
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+        background: var(--accent);
+        color: white;
+    }
+    header h1 { margin: 0; }
+    .toggle-btn {
+        background: white;
+        color: var(--accent);
+        padding: 5px 12px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    .products {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 15px;
+        padding: 20px;
+    }
+    .product-card {
+        background: var(--card-bg);
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+        transition: transform 0.2s ease;
+    }
+    .product-card:hover { transform: scale(1.03); }
+    .product-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+    .product-card h3 { margin: 10px; }
+    .product-card p { margin: 10px; color: gray; }
+
+    /* Contact Section */
+    .contact {
+        padding: 20px;
+        background: var(--card-bg);
+        margin: 20px;
+        border-radius: 10px;
+        box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    }
+    .contact h2 {
+        margin-top: 0;
+        color: var(--accent);
+    }
+    .contact p {
+        margin: 5px 0;
+        font-size: 16px;
+    }
+    .contact a {
+        color: var(--accent);
+        text-decoration: none;
+    }
+    .contact a:hover {
+        text-decoration: underline;
+    }
+
+    /* AI Assistant */
+    .assistant {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 300px;
+        background: var(--card-bg);
+        border-radius: 10px;
+        box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+        display: flex;
+        flex-direction: column;
+    }
+    .assistant-header {
+        background: var(--accent);
+        color: white;
+        padding: 10px;
+        border-radius: 10px 10px 0 0;
+    }
+    .assistant-messages {
+        padding: 10px;
+        height: 200px;
+        overflow-y: auto;
+        font-size: 14px;
+    }
+    .assistant-input {
+        display: flex;
+        border-top: 1px solid #ddd;
+    }
+    .assistant-input input {
+        flex: 1;
+        padding: 8px;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: var(--text-color);
+    }
+    .assistant-input button {
+        background: var(--accent);
+        color: white;
+        border: none;
+        padding: 8px 12px;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>SoleStyle Shoes 👟</h1>
+    <button class="toggle-btn" onclick="toggleMode()">Dark Mode</button>
+</header>
+
+<section class="products">
+    <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1606813902912-27f1b9a3b02b" alt="Sneakers">
+        <h3>Urban Sneakers</h3>
+        <p>$59.99</p>
+    </div>
+    <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1600181952032-b80e6e3e04d3" alt="Running Shoes">
+        <h3>Pro Running Shoes</h3>
+        <p>$89.99</p>
+    </div>
+    <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f" alt="Leather Shoes">
+        <h3>Classic Leather</h3>
+        <p>$120.00</p>
+    </div>
+    <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff" alt="High Tops">
+        <h3>Street High Tops</h3>
+        <p>$75.00</p>
+    </div>
+</section>
+
+<!-- Contact Info -->
+<section class="contact">
+    <h2>📞 Contact Us</h2>
+    <p>Phone: <a href="tel:+1234567890">+1 234 567 890</a></p>
+    <p>Email: <a href="mailto:info@solestyleshoes.com">info@solestyleshoes.com</a></p>
+</section>
+
+<!-- AI Assistant -->
+<div class="assistant">
+    <div class="assistant-header">💬 AI Assistant</div>
+    <div class="assistant-messages" id="messages">
+        <p><b>AI:</b> Hi! How can I help you today?</p>
+    </div>
+    <div class="assistant-input">
+        <input type="text" id="userInput" placeholder="Type a message...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+    function toggleMode() {
+        document.body.classList.toggle('dark');
+        document.querySelector('.toggle-btn').textContent = 
+            document.body.classList.contains('dark') ? "Light Mode" : "Dark Mode";
+    }
+
+    async function sendMessage() {
+        let input = document.getElementById("userInput");
+        let message = input.value.trim();
+        if (message === "") return;
+        
+        let messagesDiv = document.getElementById("messages");
+        messagesDiv.innerHTML += `<p><b>You:</b> ${message}</p>`;
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        
+        input.value = "";
+
+        // Call OpenAI API (Replace with your API key)
+        try {
+            let response = await fetch("https://api.openai.com/v1/chat/completions", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer YOUR_API_KEY_HERE`
+                },
+                body: JSON.stringify({
+                    model: "gpt-3.5-turbo",
+                    messages: [
+                        { role: "system", content: "You are a helpful AI assistant for a shoe store. Be friendly and concise." },
+                        { role: "user", content: message }
+                    ]
+                })
+            });
+
+            let data = await response.json();
+            let reply = data.choices?.[0]?.message?.content || "Sorry, I couldn't understand that.";
+
+            messagesDiv.innerHTML += `<p><b>AI:</b> ${reply}</p>`;
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        } catch (error) {
+            messagesDiv.innerHTML += `<p><b>AI:</b> Oops! Something went wrong.</p>`;
+        }
+    }
+</script>
+
+</body>
+</html>
